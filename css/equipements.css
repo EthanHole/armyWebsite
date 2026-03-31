@@ -1,0 +1,177 @@
+/* Style militaire sobre pour équipements */
+
+body {
+    --bg-section: rgba(147, 106, 79, 0.4);
+    --color-section-text: #f5f5f5;
+    --bg-carte: #2c2f33;
+    --color-carte-text: #fff;
+    --bg-menu: #1b2727;
+    --color-menu: #d5dddf;
+    --color-highlight: #ffcc00;
+}
+
+section {
+    border-left: 6px solid #ffcc00;
+    background-color: var(--bg-section);
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 10px;
+}
+
+.section-titre {
+    color: var(--color-section-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.texte {
+    color: var(--color-section-text);
+    font-size: 1em;
+}
+
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tableau th {
+    background-color: #111;
+    color: #fff;
+    padding: 12px;
+}
+
+.tableau td {
+    background-color: rgba(50, 50, 50, 0.6);
+    padding: 10px;
+    text-align: center;
+}
+
+.tableau tr:hover td {
+    background-color: rgba(100, 100, 100, 0.6);
+}
+
+/* --------- TABLETTE --------- */
+@media screen and (max-width: 1024px) {
+
+    section {
+        padding: 25px;
+        margin: 25px auto;
+    }
+
+    .section-titre {
+        font-size: 1.3em;
+    }
+
+    .texte {
+        font-size: 0.95em;
+    }
+
+    .footer-contenu {
+        flex-wrap: wrap;
+        gap: 30px;
+        text-align: center;
+    }
+}
+
+/* --------- MOBILE --------- */
+@media screen and (max-width: 768px) {
+
+    /* MENU */
+    .menu {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .menu-centre ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-centre li {
+        margin: 10px 0;
+    }
+
+    .menu-droite {
+        margin-top: 10px;
+    }
+
+    /* SECTIONS */
+    section {
+        padding: 20px;
+        margin: 20px auto;
+        border-left: 4px solid var(--color-highlight);
+    }
+
+    .section-titre {
+        font-size: 1.2em;
+        text-align: center;
+    }
+
+    .texte {
+        font-size: 0.95em;
+        text-align: justify;
+    }
+
+    /* TABLEAU RESPONSIVE */
+    .tableau {
+        font-size: 0.9em;
+    }
+
+    .tableau thead,
+    .tableau th {
+        display: none;
+    }
+
+    .tableau tr {
+        display: block;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .tableau td {
+        display: block;
+        text-align: right;
+        padding: 12px;
+        position: relative;
+    }
+
+    .tableau td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: var(--color-highlight);
+    }
+
+    /* FOOTER */
+    .footer-contenu {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-section {
+        margin-bottom: 20px;
+    }
+
+    /* BOUTON RETOUR HAUT */
+    .bouton-retour-haut {
+        right: 15px;
+        bottom: 15px;
+        padding: 10px 14px;
+    }
+}
+
+/* --------- PETITS MOBILES --------- */
+@media screen and (max-width: 480px) {
+
+    .section-titre {
+        font-size: 1.1em;
+    }
+
+    .texte {
+        font-size: 0.9em;
+    }
+}

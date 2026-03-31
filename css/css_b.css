@@ -1,0 +1,504 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.background-fixe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-image: url(../image/imagefond2.jpg);
+  background-size: cover;
+  background-position: center;
+  z-index: -10;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: var(--bg-menu);
+  z-index: 1000;
+  padding: 0 20px;
+  gap: 20px;
+}
+
+.menu-centre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-centre .bouton-theme {
+  margin-left: 30px;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-droite {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.bouton-theme-global {
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.menu-centre > ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+.menu-centre li a {
+  text-decoration: none;
+  color: var(--color-menu);
+  display: block;
+  padding: 20px;
+  font-size: 24px;
+}
+
+.menu-centre li a:hover {
+  background-color: #3c5148;
+}
+
+.sous-menu {
+  list-style: none;
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 0;
+  background-color: #1b2727;
+  width: max-content;
+}
+
+.sous-menu li a:hover {
+  background-color: #3c5148;
+}
+
+.a-sous-menu {
+  position: relative;
+}
+
+.a-sous-menu:hover .sous-menu {
+  display: block;
+}
+
+.carte-contenu {
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.carte {
+  width: 250px;
+  text-decoration: none;
+  background-color: var(--bg-carte);
+  color: var(--color-carte-text);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.carte img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.carte h3 {
+  text-align: center;
+  padding: 10px;
+  font-size: 18px;
+}
+
+.carte:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.bouton-retour-haut {
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  height: 50px;
+  width: 50px;
+  background-color: #1b2727;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+.bouton-retour-haut:hover {
+  background-color: #1b2727;
+  transform: scale(1.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  position: relative;
+  background: var(--bg-section);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 40px 60px;
+  margin: 50px auto;
+  max-width: 1200px;
+  scroll-margin-top: 120px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  filter: blur(0.1px);
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.section-titre {
+  font-weight: 700;
+  font-size: 2em;
+  color: #fff;
+  margin-bottom: 15px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.texte {
+  font-weight: 400;
+  font-size: 1.1em;
+  text-align: justify;
+  color: var(--color-section-text);
+}
+
+.texte strong {
+  color: var(--color-highlight);
+  font-weight: 600;
+}
+
+#bouton-theme {
+  display: none;
+}
+
+.bouton-theme-global {
+  background-color: white;
+  color: black;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: 0.3s ease;
+}
+
+#bouton-theme:checked ~ .menu .bouton-theme-global {
+  background: #2b2b2b;
+  color: white;
+  box-shadow: 0 4px 12px rgba(184, 181, 181, 0.15);
+}
+
+:root {
+  --bg-body: #ffffff;
+  --bg-menu: #1b2727;
+  --color-menu: #d5dddf;
+  --bg-section: rgba(147, 106, 79, 0.4);
+  --color-section-text: #f0f0f0;
+  --bg-carte: #ffffff;
+  --color-carte-text: black;
+  --bg-footer: #1b2727;
+  --color-footer-text: #d5dddf;
+  --color-highlight: #ffe066;
+}
+
+#bouton-theme:checked ~ main,
+#bouton-theme:checked ~ .footer,
+#bouton-theme:checked ~ .menu {
+  --bg-menu: #2c2f33;
+  --color-menu: #e0e0e0;
+  --bg-section: rgba(44, 47, 51, 0.8);
+  --color-section-text: #f5f5f5;
+  --bg-carte: #36393f;
+  --color-carte-text: #ffffff;
+  --bg-footer: #2c2f33;
+  --color-footer-text: #e0e0e0;
+  --color-highlight: #00bfff;
+}
+
+.grades-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 25px;
+  padding: 20px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.grades-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.grades-container::-webkit-scrollbar-thumb {
+  background: #1b2727;
+  border-radius: 10px;
+}
+
+.grade {
+  flex: 0 0 auto;
+  width: 120px;
+  text-align: center;
+}
+
+.grade img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.grade p {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #fff;
+  font-size: 1.05em;
+}
+
+.footer {
+  background-color: var(--bg-footer);
+  color: var(--color-footer-text);
+  padding: 40px 20px 20px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-contenu {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 30px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  color: var(--color-highlight);
+  margin-bottom: 15px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  text-decoration: none;
+  color: var(--color-footer-text);
+  transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: var(--color-highlight);
+}
+
+.footer-socials a img {
+  width: 30px;
+  margin-right: 10px;
+  transition: transform 0.3s;
+}
+
+.footer-socials a img:hover {
+  transform: scale(1.2);
+}
+
+.footer-bas {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #3c5148;
+  padding-top: 15px;
+  font-size: 0.9em;
+}
+
+.footer-w3c {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
+}
+
+.footer-w3c img {
+  height: 32px;
+  width: auto;
+  border: 0;
+  transition: transform 0.3s ease;
+}
+
+.footer-w3c img:hover {
+  transform: scale(1.1);
+}
+
+/* Pour téléphone */
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Menu */
+  .menu-centre > ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .menu-centre li a {
+    padding: 12px;
+    font-size: 18px;
+  }
+
+  .sous-menu {
+    position: static;
+    width: 100%;
+  }
+
+  /* Section */
+  section {
+    padding: 20px;
+    margin: 20px 10px;
+  }
+
+  .section-titre {
+    font-size: 1.5em;
+  }
+
+  .texte {
+    font-size: 1em;
+  }
+
+  /* Cartes */
+  .carte-contenu {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .carte {
+    width: 90%;
+  }
+
+  /* Bouton retour haut */
+  .bouton-retour-haut {
+    right: 20px;
+    bottom: 20px;
+  }
+
+  /* Footer */
+  .footer-contenu {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .footer-section {
+    width: 100%;
+  }
+
+  .footer-w3c {
+    justify-content: center;
+  }
+}
+
+/* Pour tablette */
+
+@media (max-width: 992px) {
+  /* Menu */
+  .menu-centre > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menu-centre li a {
+    padding: 15px;
+    font-size: 20px;
+  }
+
+  /* Section */
+  section {
+    padding: 30px;
+    margin: 30px 20px;
+  }
+
+  /* Cartes */
+  .carte {
+    width: 45%;
+  }
+
+  .carte-contenu {
+    gap: 30px;
+  }
+
+  /* Footer */
+  .footer-contenu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .footer-section {
+    width: 45%;
+  }
+
+  .footer-w3c {
+    justify-content: flex-start;
+  }
+}
+
+/* Pour pc */
+
+@media (min-width: 1200px) {
+  body {
+    margin-left: 0;
+  }
+}
